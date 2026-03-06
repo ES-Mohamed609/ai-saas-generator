@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: ai-saas-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ai_saas
+      MYSQL_USER: ai_user
+      MYSQL_PASSWORD: ai_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: ai-saas-backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+
+  
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql_data:
