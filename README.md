@@ -124,4 +124,4 @@ This project is licensed under the **MIT License**.
 ## 👨‍💻 Author
 
 Mohamed Ali
-Cloud Engineer | Data Scientist | AI Enthusiast
+Cloud Engineer | Software Engineering Enthusiast
